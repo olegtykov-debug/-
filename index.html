@@ -1,0 +1,252 @@
+<style>
+.calc-wrap *{box-sizing:border-box!important;margin:0!important;padding:0!important}
+.calc-wrap{max-width:100%!important;width:100%!important;background:#fff!important;border-radius:24px!important;box-shadow:0 20px 60px rgba(0,0,0,0.06)!important;padding:32px 28px!important;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important;color:#1a2634!important;line-height:1.5!important;margin:0 auto!important;overflow:hidden!important}
+.calc-wrap h1{font-size:26px!important;font-weight:700!important;letter-spacing:-0.02em!important;color:#0b1a2a!important;margin-bottom:6px!important}
+.calc-wrap .subhead{font-size:15px!important;color:#5b6f82!important;margin-bottom:28px!important;border-bottom:1px solid #e9edf2!important;padding-bottom:18px!important}
+.calc-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:40px 32px!important}
+@media (max-width:820px){.calc-grid{grid-template-columns:1fr!important;gap:32px!important}.calc-wrap{padding:20px 16px!important}}
+.left-col{display:flex!important;flex-direction:column!important;gap:12px!important}
+.search-wrapper{width:100%!important;margin-bottom:4px!important}
+.search-wrapper input{width:100%!important;padding:10px 16px!important;border:1.5px solid #e9edf2!important;border-radius:12px!important;font-size:14px!important;background:#fafbfc!important;transition:border-color .2s,box-shadow .2s!important;outline:0!important;font-family:inherit!important;color:#1a2634!important}
+.search-wrapper input:focus{border-color:#1e5c8b!important;box-shadow:0 0 0 3px rgba(30,92,139,0.1)!important;background:#fff!important}
+.search-wrapper input::placeholder{color:#aab3bc!important}
+.accordion-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+@media (max-width:600px){.accordion-grid{grid-template-columns:1fr!important}}
+.hk-accordion-item{border:1px solid #e9edf2!important;border-radius:12px!important;overflow:hidden!important;transition:border-color .2s,opacity .3s!important;background:#fafbfc!important}
+.hk-accordion-item.hidden{display:none!important}
+.hk-accordion-item.has-selection{border-color:#b8cee4!important;background:#eef4fa!important}
+.hk-accordion-header{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:10px 14px!important;cursor:pointer!important;font-weight:600!important;font-size:14px!important;color:#1a2a3a!important;user-select:none!important;transition:background .15s!important;gap:6px!important;background:0 0!important}
+.hk-accordion-header:hover{background:rgba(30,92,139,0.04)!important}
+.hk-accordion-header .hk-name{display:flex!important;align-items:center!important;gap:6px!important;flex:1!important;min-width:0!important;font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.hk-accordion-header .hk-name .icon-home{font-size:16px!important;flex-shrink:0!important}
+.hk-accordion-header .hk-badge{font-weight:400!important;font-size:12px!important;color:#5b6f82!important;background:#f0f2f5!important;padding:0 8px!important;border-radius:100px!important;line-height:20px!important;white-space:nowrap!important;flex-shrink:0!important;margin-left:4px!important}
+.hk-accordion-header .hk-toggle{font-size:16px!important;transition:transform .25s ease!important;color:#8a9aa8!important;flex-shrink:0!important}
+.hk-accordion-header .hk-toggle.open{transform:rotate(180deg)!important}
+.hk-accordion-body{padding:0 12px 12px 12px!important;display:none!important}
+.hk-accordion-body.open{display:block!important}
+.format-group{display:flex!important;flex-wrap:wrap!important;gap:4px 12px!important;margin-top:2px!important}
+.format-item{display:flex!important;align-items:center!important;gap:6px!important;padding:3px 6px!important;border-radius:6px!important;cursor:pointer!important;transition:background .15s!important;font-size:12px!important;white-space:nowrap!important;background:0 0!important}
+.format-item:hover{background:#f0f3f7!important}
+.format-item input[type=checkbox]{width:14px!important;height:14px!important;accent-color:#1e5c8b!important;cursor:pointer!important;flex-shrink:0!important;margin:0!important;padding:0!important}
+.format-item .label-text{color:#1f2d3d!important;font-size:12px!important;padding:0!important;margin:0!important}
+.format-item .price-tag{font-size:11px!important;font-weight:500!important;color:#1e5c8b!important;background:#e9eff6!important;padding:0 8px!important;border-radius:100px!important;line-height:20px!important;white-space:nowrap!important}
+.format-item.checked{background:#e9eff6!important}
+.right-col{display:flex!important;flex-direction:column!important;gap:24px!important}
+.totals-card{background:#f7f9fc!important;border-radius:16px!important;padding:20px 22px!important;border:1px solid #e9edf2!important}
+.totals-card .total-row{display:flex!important;justify-content:space-between!important;font-size:15px!important;padding:5px 0!important;color:#2d3f54!important}
+.totals-card .total-row.label{font-weight:450!important}
+.totals-card .total-row.value{font-weight:600!important}
+.totals-card .total-row.discount-row{color:#b33c3c!important}
+.totals-card .total-row.discount-row .value{color:#b33c3c!important}
+.totals-card .grand-total{font-size:22px!important;font-weight:700!important;color:#0b1a2a!important;border-top:2px solid #dce1e8!important;padding-top:14px!important;margin-top:8px!important;display:flex!important;justify-content:space-between!important;align-items:center!important}
+.totals-card .grand-total .amount{color:#1e5c8b!important}
+.discount-badge{display:inline-flex!important;align-items:center!important;gap:6px!important;background:#b33c3c!important;color:#fff!important;font-size:13px!important;font-weight:600!important;padding:4px 14px 4px 12px!important;border-radius:100px!important;line-height:26px!important;opacity:0!important;transform:scale(.92)!important;transition:opacity .25s ease,transform .25s ease!important;pointer-events:none!important;margin-top:2px!important}
+.discount-badge.visible{opacity:1!important;transform:scale(1)!important}
+.discount-badge svg{width:16px!important;height:16px!important;fill:currentColor!important;flex-shrink:0!important}
+.preview-card{border:1px solid #e9edf2!important;border-radius:16px!important;overflow:hidden!important;background:#fff!important}
+.preview-card .preview-header{background:#f7f9fc!important;padding:12px 18px!important;border-bottom:1px solid #e9edf2!important;display:flex!important;justify-content:space-between!important;align-items:center!important}
+.preview-card .preview-header .title{font-weight:600!important;font-size:14px!important;color:#1a2a3a!important}
+.preview-card .preview-header .hint{font-size:12px!important;color:#7a8b9e!important}
+.preview-body{padding:18px 20px 20px!important;max-height:280px!important;overflow-y:auto!important;font-size:13px!important;line-height:1.6!important;color:#1f2d3d!important}
+.preview-body .empty-state{color:#8a9aa8!important;font-style:italic!important;text-align:center!important;padding:20px 0!important}
+.preview-body .prop-header{font-weight:700!important;font-size:16px!important;color:#0b1a2a!important;border-bottom:2px solid #1e5c8b!important;padding-bottom:6px!important;margin-bottom:12px!important;display:flex!important;justify-content:space-between!important}
+.preview-body .prop-date{font-weight:400!important;font-size:13px!important;color:#5b6f82!important}
+.preview-body .prop-section{margin-top:10px!important}
+.preview-body .prop-section .ps-title{font-weight:600!important;font-size:12px!important;text-transform:uppercase!important;letter-spacing:.03em!important;color:#5b6f82!important;margin-bottom:4px!important}
+.preview-body .prop-item{display:flex!important;justify-content:space-between!important;padding:2px 0!important;font-size:13px!important}
+.preview-body .prop-item .name{color:#1f2d3d!important}
+.preview-body .prop-item .price{font-weight:500!important;color:#1e5c8b!important}
+.preview-body .prop-divider{border-top:1px dashed #e0e5ec!important;margin:8px 0!important}
+.preview-body .prop-total{display:flex!important;justify-content:space-between!important;font-weight:600!important;font-size:14px!important;padding-top:6px!important;border-top:2px solid #dce1e8!important;margin-top:6px!important}
+.preview-body .prop-total .amount{color:#1e5c8b!important}
+.preview-body .prop-discount{display:flex!important;justify-content:space-between!important;color:#b33c3c!important;font-size:13px!important;padding:2px 0!important}
+.preview-body .prop-grand{display:flex!important;justify-content:space-between!important;font-size:16px!important;font-weight:700!important;color:#0b1a2a!important;border-top:2px solid #0b1a2a!important;padding-top:10px!important;margin-top:8px!important}
+.preview-body .prop-grand .amount{color:#1e5c8b!important}
+.action-row{display:flex!important;flex-wrap:wrap!important;gap:12px!important;margin-top:2px!important}
+.btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:11px 24px!important;border-radius:100px!important;font-size:14px!important;font-weight:600!important;border:0!important;cursor:pointer!important;transition:background .2s,transform .1s,opacity .2s,box-shadow .2s!important;background:#e9edf2!important;color:#1a2a3a!important;flex:1 1 auto!important;min-width:140px!important;box-shadow:0 1px 3px rgba(0,0,0,0.02)!important;text-decoration:none!important;font-family:inherit!important;line-height:1.4!important;margin:0!important}
+.btn:active{transform:scale(.97)!important}
+.btn:disabled{opacity:.4!important;cursor:not-allowed!important;transform:none!important}
+.btn-primary{background:#1e5c8b!important;color:#fff!important}
+.btn-primary:hover:not(:disabled){background:#154a70!important;box-shadow:0 4px 14px rgba(30,92,139,0.25)!important}
+.btn .icon{width:18px!important;height:18px!important;flex-shrink:0!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#pdf-target{position:absolute!important;left:-9999px!important;top:-9999px!important;width:210mm!important;min-height:297mm!important;padding:0!important;background:#fff!important;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important;color:#1a2634!important;font-size:10px!important;line-height:1.4!important;z-index:-1!important;opacity:0!important;pointer-events:none!important;box-sizing:border-box!important;overflow:visible!important}
+#pdf-target .pdf-inner{padding:10mm 10mm 10mm 30mm!important;background:#fff!important;box-sizing:border-box!important;width:100%!important;min-height:100%!important}
+#pdf-target .pdf-header{display:flex!important;justify-content:space-between!important;align-items:flex-end!important;border-bottom:3px solid #1e5c8b!important;padding-bottom:5px!important;margin-bottom:8px!important}
+#pdf-target .pdf-header .company{font-size:17px!important;font-weight:700!important;color:#0b1a2a!important;letter-spacing:-.02em!important}
+#pdf-target .pdf-header .doc-title{font-size:14px!important;font-weight:600!important;color:#1e5c8b!important}
+#pdf-target .pdf-meta{display:flex!important;justify-content:space-between!important;font-size:9px!important;color:#4a5e72!important;margin-bottom:8px!important;padding-bottom:4px!important;border-bottom:1px solid #e9edf2!important}
+#pdf-target .pdf-section{margin-top:6px!important}
+#pdf-target .pdf-section .label{font-weight:600!important;font-size:8px!important;text-transform:uppercase!important;letter-spacing:.04em!important;color:#5b6f82!important;margin-bottom:2px!important}
+#pdf-target .pdf-section .items{margin-top:2px!important}
+#pdf-target .pdf-row{display:flex!important;justify-content:space-between!important;padding:1px 0!important;border-bottom:1px solid #f0f2f5!important;font-size:9px!important}
+#pdf-target .pdf-row .name{color:#1f2d3d!important}
+#pdf-target .pdf-row .price{font-weight:500!important;color:#1e5c8b!important}
+#pdf-target .pdf-totals{margin-top:8px!important;padding-top:5px!important;border-top:2px solid #dce1e8!important}
+#pdf-target .pdf-totals .row{display:flex!important;justify-content:space-between!important;padding:1px 0!important;font-size:9.5px!important}
+#pdf-target .pdf-totals .row.discount{color:#b33c3c!important}
+#pdf-target .pdf-totals .row.grand{font-size:14px!important;font-weight:700!important;color:#0b1a2a!important;border-top:2px solid #0b1a2a!important;padding-top:5px!important;margin-top:3px!important}
+#pdf-target .pdf-totals .row.grand .amount{color:#1e5c8b!important}
+#pdf-target .pdf-footer{margin-top:12px!important;padding-top:5px!important;border-top:1px solid #e9edf2!important;font-size:8px!important;color:#7a8b9e!important;text-align:center!important}
+@media (max-width:480px){.calc-wrap{padding:16px 12px!important;border-radius:16px!important}.calc-wrap .btn{min-width:100%!important;flex:1 1 100%!important;padding:12px 16px!important}.calc-wrap .action-row{flex-direction:column!important}.calc-wrap .totals-card .grand-total{font-size:19px!important}.hk-accordion-header{padding:8px 10px!important;font-size:13px!important}.hk-accordion-body{padding:0 10px 10px 10px!important}.format-item{padding:2px 4px!important;font-size:11px!important}.format-item .price-tag{font-size:10px!important;padding:0 6px!important;line-height:18px!important}.preview-body{max-height:220px!important;padding:14px 16px!important}}
+</style>
+
+<div class="calc-wrap" id="calcApp">
+    <h1>📊 Калькулятор рекламных размещений</h1>
+    <div class="subhead">Выберите ЖК и рекламные форматы — скидка от общего числа позиций (3+ = 15%, 4+ = 20%)</div>
+    <div class="calc-grid">
+        <div class="left-col">
+            <div class="search-wrapper"><input type="text" id="hkSearch" placeholder="🔍 Поиск ЖК по названию..." /></div>
+            <div class="accordion-grid" id="accordionGrid"></div>
+        </div>
+        <div class="right-col">
+            <div class="totals-card">
+                <div class="total-row label"><span>Сумма</span><span class="value" id="totSubtotal">0 ₽</span></div>
+                <div class="total-row label discount-row"><span>Скидка</span><span class="value" id="totDiscount">0 ₽</span></div>
+                <div class="grand-total"><span>Итог</span><span class="amount" id="totGrand">0 ₽</span></div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+                    <span class="discount-badge" id="discountBadge"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-13h-2v6l5.25 3.15L17 12.23l-4-2.37V7z"/></svg>Скидка активирована</span>
+                </div>
+            </div>
+            <div class="preview-card">
+                <div class="preview-header"><span class="title">📄 Предпросмотр КП</span><span class="hint">обновляется автоматически</span></div>
+                <div class="preview-body" id="previewBody"><div class="empty-state">Выберите форматы для ЖК, чтобы сформировать предложение</div></div>
+            </div>
+            <div class="action-row">
+                <button class="btn btn-primary" id="btnPdf" disabled><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Скачать PDF</button>
+            </div>
+            <div style="font-size:12px;color:#8a9aa8;text-align:center;margin-top:-4px;">* PDF генерируется в формате A4, все данные актуальны</div>
+        </div>
+    </div>
+</div>
+
+<div id="pdf-target">
+    <div class="pdf-inner">
+        <div class="pdf-header"><div class="company">ООО «Рекламный Альянс»</div><div class="doc-title">Коммерческое предложение</div></div>
+        <div class="pdf-meta"><span>Дата: <span id="pdfDate">—</span></span><span>КП № <span id="pdfNumber">—</span></span></div>
+        <div id="pdfBody"></div>
+        <div class="pdf-footer">Настоящее предложение действительно в течение 5 рабочих дней. Все цены указаны в рублях.</div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){"use strict";
+const HOUSING_DATA=[
+{name:'1-й Ленинградский',pod:54,tg:2019,mp:2017},
+{name:'1-й Лермонтовский',pod:30,tg:2799,mp:2774},
+{name:'Алексеево',pod:12,tg:295,mp:375},
+{name:'Архимед 1',pod:10,tg:306,mp:68},
+{name:'Архимед 2',pod:6,tg:231,mp:66},
+{name:'Базовская',pod:36,tg:933,mp:1852},
+{name:'Бескудниково',pod:2,tg:76,mp:132},
+{name:'Биг Тайм',pod:3,tg:509,mp:616},
+{name:'Богородский',pod:11,tg:1189,mp:1144},
+{name:'Вершинино',pod:13,tg:895,mp:761},
+{name:'В-Хаус',pod:2,tg:184,mp:192},
+{name:'Головино',pod:19,tg:488,mp:812},
+{name:'Гранд Парк',pod:10,tg:241,mp:44},
+{name:'Движение Тушино',pod:5,tg:608,mp:489},
+{name:'Декарт',pod:5,tg:250,mp:42},
+{name:'Дом на Баковке',pod:5,tg:209,mp:114},
+{name:'Достояние',pod:1,tg:81,mp:80},
+{name:'Каштановая роща',pod:1,tg:118,mp:100},
+{name:'Кронштадтский',pod:1,tg:164,mp:194},
+{name:'Лайково',pod:84,tg:1244,mp:588},
+{name:'Марьина Роща',pod:1,tg:45,mp:55},
+{name:'Мичурино',pod:34,tg:1004,mp:1761},
+{name:'Монодом',pod:1,tg:121,mp:147},
+{name:'М-Хаус',pod:7,tg:530,mp:657},
+{name:'Настроение',pod:15,tg:819,mp:1234},
+{name:'Нахимово',pod:22,tg:699,mp:943},
+{name:'Некрасовка',pod:8,tg:153,mp:360},
+{name:'Новое Бутово',pod:76,tg:2360,mp:3293},
+{name:'Новое Марфино',pod:65,tg:1670,mp:2431},
+{name:'Новый Раменский',pod:24,tg:1459,mp:1445},
+{name:'Ньютон',pod:10,tg:717,mp:139},
+{name:'Одинбург',pod:20,tg:1327,mp:1108},
+{name:'Олимп',pod:7,tg:237,mp:269},
+{name:'Панорама Сколково',pod:5,tg:172,mp:97},
+{name:'Поколение',pod:18,tg:909,mp:1141},
+{name:'Римский',pod:57,tg:872,mp:936},
+{name:'Северный парк',pod:3,tg:280,mp:385},
+{name:'Скандинавский',pod:26,tg:1102,mp:964},
+{name:'Сколковский',pod:58,tg:3807,mp:3443},
+{name:'Ситимикс',pod:1,tg:32,mp:37},
+{name:'Технопарк',pod:5,tg:670,mp:63},
+{name:'Центр-2',pod:28,tg:606,mp:891},
+{name:'Южная Битца',pod:85,tg:1987,mp:3281},
+{name:'Юрлово',pod:21,tg:709,mp:735}
+];
+const FORMATS=[
+{id:'push',name:'Пуш в МП'},
+{id:'banner',name:'Банер в МП'},
+{id:'post',name:'Пост в ТГ'},
+{id:'stand',name:'Стенды'}
+];
+const PRICING={};
+HOUSING_DATA.forEach((item,index)=>{const id='hk'+(index+1);PRICING[id]={push:item.mp*10,banner:16000,post:item.tg*15,stand:item.pod*1200};});
+const HOUSING=HOUSING_DATA.map((item,index)=>({id:'hk'+(index+1),name:'ЖК «'+item.name+'»',rawName:item.name}));
+var state={selections:{}};HOUSING.forEach(function(h){state.selections[h.id]=new Set();});
+var accordionGrid=document.getElementById('accordionGrid');
+var searchInput=document.getElementById('hkSearch');
+var totSubtotal=document.getElementById('totSubtotal');
+var totDiscount=document.getElementById('totDiscount');
+var totGrand=document.getElementById('totGrand');
+var discountBadge=document.getElementById('discountBadge');
+var previewBody=document.getElementById('previewBody');
+var btnPdf=document.getElementById('btnPdf');
+var pdfTarget=document.getElementById('pdf-target');
+var pdfDate=document.getElementById('pdfDate');
+var pdfNumber=document.getElementById('pdfNumber');
+var pdfBody=document.getElementById('pdfBody');
+function formatPrice(v){return Math.round(v).toLocaleString('ru-RU')+' ₽';}
+function getToday(){var d=new Date();var dd=String(d.getDate()).padStart(2,'0');var mm=String(d.getMonth()+1).padStart(2,'0');var yyyy=d.getFullYear();return dd+'.'+mm+'.'+yyyy;}
+function getDocNumber(){var d=new Date();var y=String(d.getFullYear()).slice(2);var m=String(d.getMonth()+1).padStart(2,'0');var day=String(d.getDate()).padStart(2,'0');var rand=String(Math.floor(Math.random()*1000)).padStart(3,'0');return y+m+day+'-'+rand;}
+function render(filterText){filterText=(filterText||'').toLowerCase().trim();accordionGrid.innerHTML='';
+HOUSING.forEach(function(hk){var match=true;if(filterText){match=hk.name.toLowerCase().includes(filterText)||hk.rawName.toLowerCase().includes(filterText);}if(!match)return;
+var item=document.createElement('div');item.className='hk-accordion-item';item.dataset.hkId=hk.id;
+var header=document.createElement('div');header.className='hk-accordion-header';header.innerHTML='<span class="hk-name"><span class="icon-home">🏠</span>'+hk.name+'<span class="hk-badge">'+state.selections[hk.id].size+'</span></span><span class="hk-toggle">▾</span>';
+header.addEventListener('click',function(e){var body=item.querySelector('.hk-accordion-body');var toggle=header.querySelector('.hk-toggle');body.classList.toggle('open');toggle.classList.toggle('open');});
+item.appendChild(header);
+var body=document.createElement('div');body.className='hk-accordion-body';var group=document.createElement('div');group.className='format-group';
+FORMATS.forEach(function(f){var label=document.createElement('label');label.className='format-item';if(state.selections[hk.id].has(f.id))label.classList.add('checked');
+var cb=document.createElement('input');cb.type='checkbox';cb.value=f.id;cb.checked=state.selections[hk.id].has(f.id);cb.addEventListener('change',function(e){if(e.target.checked){state.selections[hk.id].add(f.id);}else{state.selections[hk.id].delete(f.id);}
+var badge=item.querySelector('.hk-badge');badge.textContent=state.selections[hk.id].size;item.classList.toggle('has-selection',state.selections[hk.id].size>0);onSelectionChange();});
+var span=document.createElement('span');span.className='label-text';span.textContent=f.name;
+var price=document.createElement('span');price.className='price-tag';var priceVal=PRICING[hk.id]?PRICING[hk.id][f.id]||0:0;price.textContent=formatPrice(priceVal);
+label.appendChild(cb);label.appendChild(span);label.appendChild(price);group.appendChild(label);});
+body.appendChild(group);item.appendChild(body);if(state.selections[hk.id].size>0)item.classList.add('has-selection');accordionGrid.appendChild(item);});}
+function calculate(){var breakdown=[];var subtotal=0;var totalPositions=0;
+HOUSING.forEach(function(hk){var formats=state.selections[hk.id];formats.forEach(function(fId){var price=PRICING[hk.id]?PRICING[hk.id][fId]||0:0;if(price>0){subtotal+=price;totalPositions++;breakdown.push({hkId:hk.id,fId:fId,price:price});}});});
+var discountPercent=0;if(totalPositions>=4)discountPercent=20;else if(totalPositions>=3)discountPercent=15;
+var discountAmount=Math.round(subtotal*(discountPercent/100));var total=subtotal-discountAmount;
+return{subtotal:subtotal,discountPercent:discountPercent,discountAmount:discountAmount,total:total,totalPositions:totalPositions,breakdown:breakdown};}
+function onSelectionChange(){var result=calculate();updateUI(result);updatePreview(result);updateButtons(result);updateBadge(result);}
+function updateUI(result){totSubtotal.textContent=formatPrice(result.subtotal);if(result.discountAmount>0){totDiscount.textContent='- '+formatPrice(result.discountAmount)+' ('+result.discountPercent+'%)';}else{totDiscount.textContent='0 ₽';}
+totGrand.textContent=formatPrice(result.total);}
+function updateBadge(result){if(result.totalPositions>=3){discountBadge.classList.add('visible');}else{discountBadge.classList.remove('visible');}}
+function updateButtons(result){btnPdf.disabled=(result.totalPositions===0);}
+function updatePreview(result){if(result.totalPositions===0){previewBody.innerHTML='<div class="empty-state">Выберите форматы для ЖК, чтобы сформировать предложение</div>';return;}
+var groups={};result.breakdown.forEach(function(item){var hkName=HOUSING.find(function(h){return h.id===item.hkId;})?.name||item.hkId;if(!groups[hkName])groups[hkName]=[];var fName=FORMATS.find(function(f){return f.id===item.fId;})?.name||item.fId;groups[hkName].push({name:fName,price:item.price});});
+var html='<div class="prop-header"><span>Коммерческое предложение</span><span class="prop-date">'+getToday()+'</span></div>';
+for(var hkName in groups){if(groups.hasOwnProperty(hkName)){var items=groups[hkName];html+='<div class="prop-section"><div class="ps-title">'+hkName+'</div>';items.forEach(function(item){html+='<div class="prop-item"><span class="name">• '+item.name+'</span><span class="price">'+formatPrice(item.price)+'</span></div>';});html+='</div>';}}
+html+='<div class="prop-divider"></div><div class="prop-item"><span class="name">Сумма</span><span class="price">'+formatPrice(result.subtotal)+'</span></div>';
+if(result.discountAmount>0){html+='<div class="prop-discount"><span>Скидка '+result.discountPercent+'%</span><span>- '+formatPrice(result.discountAmount)+'</span></div>';}
+html+='<div class="prop-total"><span>Итог</span><span class="amount">'+formatPrice(result.total)+'</span></div>';
+html+='<div style="margin-top:8px;font-size:11px;color:#7a8b9e;border-top:1px solid #e9edf2;padding-top:8px;text-align:center;">'+(result.totalPositions>=3?'✅ Скидка '+result.discountPercent+'% применена':'Скидка не применяется (выберите 3+ позиции)')+'</div>';
+previewBody.innerHTML=html;}
+function buildPdfDocument(){var dateStr=getToday();var docNum=getDocNumber();pdfDate.textContent=dateStr;pdfNumber.textContent=docNum;pdfBody.innerHTML=generatePdfContent();}
+function generatePdfContent(){var result=calculate();var groups={};result.breakdown.forEach(function(item){var hkName=HOUSING.find(function(h){return h.id===item.hkId;})?.name||item.hkId;if(!groups[hkName])groups[hkName]=[];var fName=FORMATS.find(function(f){return f.id===item.fId;})?.name||item.fId;groups[hkName].push({name:fName,price:item.price});});
+var itemsHtml='';for(var hkName in groups){if(groups.hasOwnProperty(hkName)){var items=groups[hkName];itemsHtml+='<div style="margin-top:4px;font-weight:600;font-size:11px;">'+hkName+'</div>';items.forEach(function(item){itemsHtml+='<div class="pdf-row"><span class="name">— '+item.name+'</span><span class="price">'+formatPrice(item.price)+'</span></div>';});}}
+var discountLabel=result.discountAmount>0?'Скидка '+result.discountPercent+'%':'Скидка';
+return '<div class="pdf-section"><div class="label">Выбранные позиции</div><div class="items">'+itemsHtml+'</div></div><div class="pdf-totals"><div class="row"><span>Сумма</span><span>'+formatPrice(result.subtotal)+'</span></div>'+(result.discountAmount>0?'<div class="row discount"><span>'+discountLabel+'</span><span>- '+formatPrice(result.discountAmount)+'</span></div>':'<div class="row discount"><span>'+discountLabel+'</span><span>0 ₽</span></div>')+'<div class="row grand"><span>Итог</span><span class="amount">'+formatPrice(result.total)+'</span></div></div><div style="margin-top:6px;font-size:8px;color:#4a5e72;border-top:1px solid #e9edf2;padding-top:3px;">Всего позиций: '+result.totalPositions+(result.totalPositions>=3?' (скидка '+result.discountPercent+'% применена)':' (скидка не применена)')+'</div>';}
+async function downloadPdf(){var result=calculate();if(result.totalPositions===0)return;buildPdfDocument();
+var tempContainer=document.createElement('div');tempContainer.style.position='fixed';tempContainer.style.left='0';tempContainer.style.top='0';tempContainer.style.width='210mm';tempContainer.style.height='297mm';tempContainer.style.background='#ffffff';tempContainer.style.zIndex='9999';tempContainer.style.opacity='1';tempContainer.style.pointerEvents='none';tempContainer.style.overflow='hidden';tempContainer.style.padding='0';tempContainer.style.boxSizing='border-box';
+var clone=pdfTarget.cloneNode(true);clone.style.position='relative';clone.style.left='0';clone.style.top='0';clone.style.width='100%';clone.style.height='100%';clone.style.opacity='1';clone.style.pointerEvents='none';clone.style.zIndex='auto';clone.style.overflow='hidden';clone.style.padding='0';
+var inner=clone.querySelector('.pdf-inner');if(inner){inner.style.padding='10mm 10mm 10mm 30mm';inner.style.width='100%';inner.style.height='100%';inner.style.boxSizing='border-box';inner.style.background='#ffffff';}
+tempContainer.appendChild(clone);document.body.appendChild(tempContainer);await new Promise(function(r){requestAnimationFrame(r);});await new Promise(function(r){setTimeout(r,500);});btnPdf.disabled=true;btnPdf.textContent='⏳ Генерация PDF...';
+try{var canvas=await html2canvas(tempContainer,{scale:2,useCORS:true,letterRendering:true,logging:false,width:794,height:1123});var doc=new jspdf.jsPDF('p','mm','a4');var imgData=canvas.toDataURL('image/jpeg',0.95);doc.addImage(imgData,'JPEG',0,0,210,297);doc.save('КП_'+getToday().replace(/\./g,'_')+'.pdf');}catch(err){console.error('PDF error:',err);alert('Ошибка генерации PDF');}
+finally{if(tempContainer.parentNode)tempContainer.parentNode.removeChild(tempContainer);btnPdf.disabled=false;btnPdf.innerHTML='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Скачать PDF';var res=calculate();btnPdf.disabled=(res.totalPositions===0);}}
+searchInput.addEventListener('input',function(){render(this.value);});render('');onSelectionChange();btnPdf.addEventListener('click',downloadPdf);});
+</script>
